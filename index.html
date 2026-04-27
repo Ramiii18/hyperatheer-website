@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyper Atheer – Maintenance Électronique à Domicile, Tunisie</title>
+  <meta name="description" content="Hyper Atheer – Technicien mobile en réparation électronique. Nous nous déplaçons chez vous partout en Tunisie." />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050d1a;
+      --bg2: #071222;
+      --surface: #0c1e35;
+      --border: rgba(0, 168, 255, 0.15);
+      --accent: #00a8ff;
+      --accent2: #00e5ff;
+      --text: #e8f0f8;
+      --muted: #7a9ab5;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .circuit-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 6%;
+      background: rgba(5,13,26,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { background: var(--accent); color: var(--bg) !important; padding: 0.5rem 1.4rem; border-radius: 4px; font-weight: 500 !important; }
+
+    /* HERO */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 6% 6rem; overflow: hidden;
+    }
+    .hero-glow { position: absolute; top: -10%; left: 50%; transform: translateX(-50%); width: 700px; height: 500px; background: radial-gradient(ellipse, rgba(0,168,255,0.18) 0%, transparent 70%); pointer-events: none; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 0.4rem 1.1rem; font-size: 0.78rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 2rem;
+      background: rgba(0,168,255,0.06); animation: fadeUp 0.8s ease both;
+    }
+    .hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.8rem,7vw,5.2rem); line-height: 1.05; letter-spacing: -0.03em; max-width: 820px; animation: fadeUp 0.8s 0.15s ease both; }
+    h1 .highlight { color: transparent; background: linear-gradient(120deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; }
+
+    .hero-sub { margin-top: 1.5rem; font-size: 1.1rem; color: var(--muted); max-width: 540px; animation: fadeUp 0.8s 0.3s ease both; }
+
+    .hero-buttons { margin-top: 2.8rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; animation: fadeUp 0.8s 0.45s ease both; }
+    .btn-primary { background: var(--accent); color: var(--bg); padding: 0.9rem 2.2rem; border-radius: 6px; font-weight: 500; font-size: 0.95rem; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 0 30px rgba(0,168,255,0.3); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 45px rgba(0,168,255,0.5); }
+    .btn-secondary { border: 1px solid var(--border); color: var(--text); padding: 0.9rem 2.2rem; border-radius: 6px; font-size: 0.95rem; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+    .btn-secondary:hover { border-color: var(--accent); background: rgba(0,168,255,0.06); }
+
+    .van-strip { margin-top: 4.5rem; display: flex; align-items: center; gap: 1rem; background: rgba(0,168,255,0.07); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 2rem; font-size: 0.9rem; color: var(--muted); animation: fadeUp 0.8s 0.6s ease both; }
+    .van-strip strong { color: var(--text); }
+    .van-strip .van-icon { font-size: 1.6rem; }
+
+    /* SECTIONS */
+    section { position: relative; padding: 7rem 6%; }
+    .section-label { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; font-weight: 500; }
+    h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem,4vw,3rem); letter-spacing: -0.02em; line-height: 1.1; max-width: 560px; }
+    .section-intro { color: var(--muted); max-width: 480px; margin-top: 1rem; font-size: 1rem; }
+
+    /* PRESENTATION */
+    #presentation { background: var(--bg2); display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+    .pres-content h2 { max-width: 100%; }
+    .pres-points { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.4rem; }
+    .pres-point { display: flex; align-items: flex-start; gap: 1.2rem; }
+    .point-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(0,168,255,0.08); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .pres-point h4 { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.3rem; }
+    .pres-point p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    .pres-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .pres-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem 1.5rem; text-align: center; transition: transform 0.3s; }
+    .pres-card:hover { transform: translateY(-4px); }
+    .pres-card:first-child { grid-column: 1/-1; background: linear-gradient(135deg, rgba(0,168,255,0.12), rgba(0,229,255,0.06)); border-color: rgba(0,168,255,0.3); }
+    .pres-card-num { font-family: var(--font-display); font-weight: 800; font-size: 2.2rem; color: var(--accent); }
+    .pres-card-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 0.3rem; }
+
+    /* SERVICES */
+    .services-header { margin-bottom: 4rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .service-card { background: var(--bg); padding: 2.5rem; transition: background 0.3s; position: relative; overflow: hidden; }
+    .service-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+    .service-card:hover { background: var(--surface); }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(0,168,255,0.08); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 1.4rem; }
+    .service-card h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; margin-bottom: 0.7rem; }
+    .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+
+    /* RDV */
+    #rdv { background: var(--bg2); text-align: center; }
+    #rdv h2 { max-width: 100%; margin: 0 auto; }
+    #rdv .section-intro { margin: 1rem auto 0; }
+    .rdv-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin: 4rem 0; }
+    .rdv-step { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 2.5rem 2rem; position: relative; overflow: hidden; transition: transform 0.3s; }
+    .rdv-step:hover { transform: translateY(-4px); }
+    .rdv-step::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .step-num { font-family: var(--font-display); font-weight: 800; font-size: 3rem; color: rgba(0,168,255,0.15); line-height: 1; margin-bottom: 1rem; }
+    .rdv-step h3 { font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin-bottom: 0.6rem; }
+    .rdv-step p { font-size: 0.88rem; color: var(--muted); }
+    .rdv-cta { display: inline-flex; align-items: center; gap: 0.7rem; background: var(--accent); color: var(--bg); padding: 1.1rem 3rem; border-radius: 8px; font-family: var(--font-display); font-weight: 600; font-size: 1rem; text-decoration: none; box-shadow: 0 0 40px rgba(0,168,255,0.35); transition: transform 0.2s, box-shadow 0.2s; }
+    .rdv-cta:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(0,168,255,0.5); }
+
+    /* CONTACT */
+    .contact-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1.2rem; padding: 1.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .contact-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(0,168,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .contact-item strong { display: block; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.25rem; font-weight: 400; }
+    .contact-item span { font-size: 0.95rem; color: var(--text); }
+
+    .contact-form { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .form-group label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .form-group input, .form-group textarea, .form-group select { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; color: var(--text); font-family: var(--font-body); font-size: 0.95rem; outline: none; transition: border-color 0.2s, box-shadow 0.2s; width: 100%; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,168,255,0.1); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-group select option { background: var(--bg); }
+    .btn-submit { width: 100%; background: var(--accent); color: var(--bg); border: none; padding: 1rem; border-radius: 8px; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; cursor: pointer; letter-spacing: 0.03em; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 0 30px rgba(0,168,255,0.25); }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0,168,255,0.4); }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 2.5rem 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
+    .footer-logo span { color: var(--accent); }
+    footer p { font-size: 0.82rem; color: var(--muted); }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      #presentation { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .rdv-steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#hero" class="nav-logo">Hyper<span>Atheer</span></a>
+    <ul class="nav-links">
+      <li><a href="#presentation">Présentation</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#rdv" class="nav-cta">Prendre RDV</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="circuit-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-badge">🇹🇳 Technicien mobile — Tunisie</div>
+    <h1>La réparation électronique<br /><span class="highlight">qui vient à vous</span></h1>
+    <p class="hero-sub">Panne sur votre smartphone, ordinateur ou téléviseur ? Hyper Atheer se déplace directement chez vous, partout en Tunisie.</p>
+    <div class="hero-buttons">
+      <a href="#rdv" class="btn-primary">📅 Prendre rendez-vous</a>
+      <a href="#services" class="btn-secondary">Voir nos services</a>
+    </div>
+    <div class="van-strip">
+      <span class="van-icon">🚐</span>
+      <span><strong>Service itinérant :</strong> Nous nous déplaçons dans tous les gouvernorats de Tunisie — pas besoin de vous déplacer.</span>
+    </div>
+  </section>
+
+  <!-- PRESENTATION -->
+  <section id="presentation">
+    <div class="pres-content reveal">
+      <p class="section-label">Qui sommes-nous</p>
+      <h2>Une approche différente de la réparation</h2>
+      <p class="section-intro">Fini les trajets inutiles. Hyper Atheer amène l'atelier directement à votre porte, avec le même niveau d'expertise qu'un centre de service professionnel.</p>
+      <div class="pres-points">
+        <div class="pres-point">
+          <div class="point-icon">🚐</div>
+          <div>
+            <h4>Déplacement à domicile</h4>
+            <p>Notre technicien se déplace chez vous avec tout le matériel nécessaire. Intervention sur place, sans attente.</p>
+          </div>
+        </div>
+        <div class="pres-point">
+          <div class="point-icon">🔍</div>
+          <div>
+            <h4>Diagnostic transparent</h4>
+            <p>Avant toute intervention, vous recevez un diagnostic clair et un devis honnête. Aucune facturation surprise.</p>
+          </div>
+        </div>
+        <div class="pres-point">
+          <div class="point-icon">🛡️</div>
+          <div>
+            <h4>Pièces de qualité</h4>
+            <p>Nous utilisons uniquement des composants fiables pour garantir la durabilité de chaque réparation.</p>
+          </div>
+        </div>
+        <div class="pres-point">
+          <div class="point-icon">📍</div>
+          <div>
+            <h4>Tous les gouvernorats</h4>
+            <p>Du nord au sud, Hyper Atheer intervient partout en Tunisie. Contactez-nous pour confirmer votre zone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pres-visual reveal">
+      <div class="pres-card">
+        <div class="pres-card-num">🚐</div>
+        <div class="pres-card-label">Service 100% mobile</div>
+      </div>
+      <div class="pres-card">
+        <div class="pres-card-num">48h</div>
+        <div class="pres-card-label">Délai moyen d'intervention</div>
+      </div>
+      <div class="pres-card">
+        <div class="pres-card-num">24h</div>
+        <div class="pres-card-label">Réponse garantie</div>
+      </div>
+      <div class="pres-card">
+        <div class="pres-card-num">5★</div>
+        <div class="pres-card-label">Service client</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header reveal">
+      <p class="section-label">Nos expertises</p>
+      <h2>Ce que nous réparons</h2>
+      <p class="section-intro">Tous types d'appareils électroniques grand public, réparés directement chez vous.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Smartphones & Tablettes</h3>
+        <p>Écran cassé, batterie épuisée, caméra défaillante, problèmes de charge ou de logiciel — toutes marques.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>Ordinateurs & Laptops</h3>
+        <p>Diagnostic, nettoyage, remplacement de disque dur, RAM, écran, clavier. PC et Mac.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📺</div>
+        <h3>Téléviseurs</h3>
+        <p>Pannes d'image, rétroéclairage, alimentation ou carte mère sur LCD, LED, OLED. Toutes marques.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🖨️</div>
+        <h3>Imprimantes & Périphériques</h3>
+        <p>Bourrage papier, erreurs d'impression, problèmes de connexion. Jet d'encre et laser.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔌</div>
+        <h3>Électroménager</h3>
+        <p>Machines à laver, fours, climatiseurs et petits appareils ménagers électroniques.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Diagnostic Avancé</h3>
+        <p>Analyse approfondie des circuits, composants et cartes mères pour les pannes complexes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RDV -->
+  <section id="rdv">
+    <div class="reveal">
+      <p class="section-label">Réservation</p>
+      <h2>Comment prendre rendez-vous ?</h2>
+      <p class="section-intro">Simple, rapide et sans déplacement de votre part.</p>
+    </div>
+    <div class="rdv-steps reveal">
+      <div class="rdv-step">
+        <div class="step-num">01</div>
+        <h3>Décrivez votre panne</h3>
+        <p>Remplissez le formulaire ci-dessous ou contactez-nous directement. Indiquez l'appareil et le problème rencontré.</p>
+      </div>
+      <div class="rdv-step">
+        <div class="step-num">02</div>
+        <h3>On vous rappelle</h3>
+        <p>Notre technicien vous contacte sous 24h pour confirmer le rendez-vous et vous donner une estimation du coût.</p>
+      </div>
+      <div class="rdv-step">
+        <div class="step-num">03</div>
+        <h3>Intervention à domicile</h3>
+        <p>On arrive chez vous à l'heure convenue. La plupart des réparations sont effectuées sur place en moins de 2 heures.</p>
+      </div>
+    </div>
+    <a href="#contact" class="rdv-cta reveal">📅 Réserver maintenant</a>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="reveal">
+      <p class="section-label">Contactez-nous</p>
+      <h2>Décrivez votre problème</h2>
+      <p class="section-intro">Envoyez-nous votre demande — nous vous répondons sous 24h avec un devis et une date d'intervention.</p>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <span>contact@hyperatheer.tn</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🚐</div>
+          <div>
+            <strong>Zone d'intervention</strong>
+            <span>Tous les gouvernorats de Tunisie</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <strong>Horaires</strong>
+            <span>Lun – Sam : 8h00 – 18h00</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⚡</div>
+          <div>
+            <strong>Réponse garantie</strong>
+            <span>Sous 24h en semaine</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" placeholder="Votre prénom" />
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" placeholder="Votre nom" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" placeholder="+216 XX XXX XXX" />
+        </div>
+        <div class="form-group">
+          <label>Gouvernorat</label>
+          <select>
+            <option value="">Votre gouvernorat...</option>
+            <option>Tunis</option><option>Ariana</option><option>Ben Arous</option>
+            <option>Manouba</option><option>Nabeul</option><option>Zaghouan</option>
+            <option>Bizerte</option><option>Béja</option><option>Jendouba</option>
+            <option>Kef</option><option>Siliana</option><option>Sousse</option>
+            <option>Monastir</option><option>Mahdia</option><option>Sfax</option>
+            <option>Kairouan</option><option>Kasserine</option><option>Sidi Bouzid</option>
+            <option>Gabès</option><option>Médenine</option><option>Tataouine</option>
+            <option>Gafsa</option><option>Tozeur</option><option>Kébili</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Type d'appareil</label>
+          <select>
+            <option value="">Sélectionner...</option>
+            <option>Smartphone / Tablette</option>
+            <option>Ordinateur / Laptop</option>
+            <option>Téléviseur</option>
+            <option>Électroménager</option>
+            <option>Imprimante / Périphérique</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description de la panne</label>
+          <textarea placeholder="Décrivez le problème de votre appareil en quelques mots..."></textarea>
+        </div>
+        <button class="btn-submit">Envoyer la demande →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Hyper<span>Atheer</span></div>
+    <p>© 2025 Hyper Atheer Tunisia Technology</p>
+    <p>Technicien mobile — Partout en Tunisie 🇹🇳</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : ''; });
+    });
+  </script>
+</body>
+</html>
